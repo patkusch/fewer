@@ -11,3 +11,9 @@ fewer = "fewer.cli:main"
 
 [tool.setuptools]
 packages = ["fewer"]
+
+[project.urls]
+Homepage = "https://github.com/patkusch/fewer"
+Repository = "https://github.com/patkusch/fewer"
+Issues = "https://github.com/patkusch/fewer/issues"
+Changelog = "https://github.com/patkusch/fewer/blob/main/CHANGELOG.md"
