@@ -30,7 +30,8 @@ class CliTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             path = os.path.join(d, "r.html")
             run("--claude", FIX, "--codex", NONE, "html", "-o", path)
-            self.assertIn("<html", open(path).read().lower())
+            with open(path, encoding="utf-8") as f:
+                self.assertIn("<html", f.read().lower())
 
     def test_waiting_runs(self):
         self.assertEqual(run("--claude", FIX, "waiting")[0], 0)
@@ -38,7 +39,8 @@ class CliTest(unittest.TestCase):
     def test_feedback(self):
         with tempfile.TemporaryDirectory() as d:
             path = os.path.join(d, "f.json")
-            open(path, "w").write('{"viewed":[],"highlights":[],"answers":[]}')
+            with open(path, "w", encoding="utf-8") as f:
+                f.write('{"viewed":[],"highlights":[],"answers":[]}')
             self.assertEqual(run("feedback", path)[0], 0)
 
 
